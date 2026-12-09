@@ -21,7 +21,7 @@ jobs:
 
     steps:
       - name: Set environment for version
-        uses: hfhbd/actions/setup-version@v0.0.4
+        uses: hfhbd/actions/setup-version@v0.0.5
         id: version
       - uses: actions/checkout@v7.0.1
       - uses: gradle/actions/setup-gradle@v6.4.1
@@ -51,7 +51,7 @@ jobs:
 
     steps:
       - name: Set environment for version
-        uses: hfhbd/actions/setup-version@v0.0.4
+        uses: hfhbd/actions/setup-version@v0.0.5
         id: version
       - uses: actions/checkout@v7.0.1
       - uses: gradle/actions/setup-gradle@v6.4.1
