@@ -35,7 +35,7 @@ tasks.validatePlugins {
 configurations.configureEach {
    if (isCanBeConsumed) {
        attributes {
-           attribute(GradlePluginApiVersion.GRADLE_PLUGIN_API_VERSION_ATTRIBUTE, objects.named("8.11"))
+           attribute(GradlePluginApiVersion.GRADLE_PLUGIN_API_VERSION_ATTRIBUTE, named("8.11"))
        }
    }
 }

@@ -121,7 +121,7 @@ tasks.register<Delete>("deleteDetektBaseline") {
 
 configurations.consumable("sarif") {
     attributes {
-        attribute(Usage.USAGE_ATTRIBUTE, objects.named("detekt-sarif"))
+        attribute(Usage.USAGE_ATTRIBUTE, named("detekt-sarif"))
     }
     outgoing {
         artifact(tasks.detekt.flatMap { it.reports.sarif.outputLocation })
