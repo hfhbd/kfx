@@ -4,7 +4,6 @@ import org.gradle.kotlin.dsl.support.serviceOf
 plugins {
     id("maven-publish")
     id("signing")
-    id("io.github.hfhbd.mavencentral")
     id("dev.sigstore.sign")
     id("app.cash.licensee")
     id("org.jetbrains.dokka")
@@ -112,7 +111,7 @@ detekt {
     ignoreFailures = providers.gradleProperty("ignoreDetektFailures").map { it.toBoolean() }.orElse(false)
 
     dependencies {
-        detektPlugins("dev.detekt:detekt-rules-ktlint-wrapper:${detekt.toolVersion.get()}")
+        plugin("dev.detekt:detekt-rules-ktlint-wrapper:${toolVersion.get()}")
     }
 }
 
@@ -122,7 +121,7 @@ tasks.register<Delete>("deleteDetektBaseline") {
 
 configurations.consumable("sarif") {
     attributes {
-        attribute(Usage.USAGE_ATTRIBUTE, objects.named("detekt-sarif"))
+        attribute(Usage.USAGE_ATTRIBUTE, named("detekt-sarif"))
     }
     outgoing {
         artifact(tasks.detekt.flatMap { it.reports.sarif.outputLocation })
