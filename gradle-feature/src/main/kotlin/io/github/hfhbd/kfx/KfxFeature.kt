@@ -10,10 +10,10 @@ import org.gradle.features.binding.ProjectFeatureApplyAction
 import org.gradle.features.binding.ProjectFeatureBinding
 import org.gradle.features.binding.ProjectFeatureBindingBuilder
 import org.gradle.features.dsl.bindProjectFeature
-import org.jetbrains.kotlin.gradle.declarative.projecttypes.LibraryProjectType
-import org.jetbrains.kotlin.gradle.declarative.projecttypes.LibraryTestingExtension
-import org.jetbrains.kotlin.gradle.declarative.projecttypes.jvmapplication.JvmApplicationProjectType
-import org.jetbrains.kotlin.gradle.declarative.projecttypes.jvmapplication.JvmApplicationTestingExtension
+import org.jetbrains.kotlin.gradle.declarative.projecttype.JvmApplicationProjectType
+import org.jetbrains.kotlin.gradle.declarative.projecttype.JvmApplicationTestingExtension
+import org.jetbrains.kotlin.gradle.declarative.projecttype.LibraryProjectType
+import org.jetbrains.kotlin.gradle.declarative.projecttype.LibraryTestingExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 import javax.inject.Inject
@@ -119,7 +119,6 @@ class KfxFeature : Plugin<Project> {
         internal abstract class KmpMainApplyAction :
             KfxApplyAction(),
             ProjectFeatureApplyAction<KfxDefinition, KfxBuildModel, LibraryProjectType> {
-
             @get:Inject
             protected abstract val project: Project
 
@@ -129,7 +128,6 @@ class KfxFeature : Plugin<Project> {
                 buildModel: KfxBuildModel,
                 targetDefinition: LibraryProjectType,
             ) {
-
                 val kotlinExtension = project.extensions.getByName("kotlin") as KotlinMultiplatformExtension
                 val commonMainSourceSet =
                     kotlinExtension.sourceSets.getByName(KotlinSourceSet.COMMON_MAIN_SOURCE_SET_NAME)
@@ -141,7 +139,6 @@ class KfxFeature : Plugin<Project> {
         internal abstract class KmpTestApplyAction :
             KfxApplyAction(),
             ProjectFeatureApplyAction<KfxDefinition, KfxBuildModel, LibraryTestingExtension> {
-
             @get:Inject
             protected abstract val project: Project
 
@@ -152,7 +149,9 @@ class KfxFeature : Plugin<Project> {
                 targetDefinition: LibraryTestingExtension,
             ) {
                 val kotlinExtension = project.extensions.getByName("kotlin") as KotlinMultiplatformExtension
-                val commonTestSourceSet = kotlinExtension.sourceSets.getByName(KotlinSourceSet.COMMON_TEST_SOURCE_SET_NAME)
+                val commonTestSourceSet = kotlinExtension.sourceSets.getByName(
+                    KotlinSourceSet.COMMON_TEST_SOURCE_SET_NAME,
+                )
 
                 context.apply(definition, buildModel, commonTestSourceSet.kotlin)
             }
