@@ -26,6 +26,7 @@ class DeclarativeTest {
                 "clean",
                 *tasks,
                 "--configuration-cache",
+                "--stacktrace",
             )
             .build()
     }
