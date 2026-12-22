@@ -90,7 +90,7 @@ jobs:
 
       - name: Create docs
         run: ./gradlew :dokkaGenerate
-      - uses: actions/upload-pages-artifact@v5.0.0
+      - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: build/dokka/html
       - name: Deploy Documentation to GitHub Pages
